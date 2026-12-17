@@ -1,0 +1,13 @@
+- id: honestdiff-staged
+  name: honestdiff staged anti-cheat & reward-hacking check
+  description: Audit staged git changes for weakened test assertions, injected skips, swallowed exceptions, and hollow stubs.
+  entry: honestdiff check --staged --fail-on high
+  language: python
+  pass_filenames: false
+
+- id: honestdiff-check
+  name: honestdiff working tree & commit check
+  description: Audit git diff and downstream AST blast radius before pushing pull requests.
+  entry: honestdiff check --fail-on high
+  language: python
+  pass_filenames: false

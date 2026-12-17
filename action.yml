@@ -1,0 +1,90 @@
+name: "honestdiff — AI Coding Agent PR Anti-Cheat & Blast-Radius Verifier"
+description: "Audit pull request diffs for weakened test assertions, injected skips, vacuous tests, swallowed exceptions, hollow stubs, and AST blast radius."
+branding:
+  icon: "check-circle"
+  color: "green"
+
+inputs:
+  path:
+    description: "Target repository directory to verify."
+    required: false
+    default: "."
+  base-ref:
+    description: "Base git reference to diff against (e.g., 'origin/main'). Empty uses automatic working-tree or HEAD~1..HEAD detection."
+    required: false
+    default: ""
+  fail-on:
+    description: "Minimum severity that fails the CI step (critical, high, medium, low, none)."
+    required: false
+    default: "high"
+  markdown-file:
+    description: "Optional output path for GitHub PR comment Markdown report."
+    required: false
+    default: ""
+  sarif-file:
+    description: "Optional output path for OASIS SARIF v2.1.0 report (for GitHub Code Scanning)."
+    required: false
+    default: ""
+
+outputs:
+  score:
+    description: "Honesty & Review Safety Score (0-100)."
+    value: ${{ steps.run-honestdiff.outputs.score }}
+  grade:
+    description: "Letter grade (A+, A, B, C, D, F)."
+    value: ${{ steps.run-honestdiff.outputs.grade }}
+  findings-count:
+    description: "Total number of anti-cheat findings detected."
+    value: ${{ steps.run-honestdiff.outputs.findings_count }}
+  blast-radius-count:
+    description: "Number of downstream workspace modules and tests in the AST blast radius."
+    value: ${{ steps.run-honestdiff.outputs.blast_radius_count }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Install honestdiff
+      shell: bash
+      run: |
+        python -m pip install --upgrade pip
+        python -m pip install "${{ github.action_path }}"
+
+    - name: Execute honestdiff verification
+      id: run-honestdiff
+      shell: bash
+      env:
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_BASE_REF: ${{ inputs.base-ref }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_MD_FILE: ${{ inputs.markdown-file }}
+        INPUT_SARIF_FILE: ${{ inputs.sarif-file }}
+      run: |
+        set -euo pipefail
+        DIFF_ARGS=()
+        if [ -n "${INPUT_BASE_REF}" ]; then
+          DIFF_ARGS+=("--base" "${INPUT_BASE_REF}")
+        fi
+        if [ -n "${INPUT_MD_FILE}" ]; then
+          honestdiff check "${INPUT_PATH}" "${DIFF_ARGS[@]}" --format markdown --output "${INPUT_MD_FILE}" --fail-on none
+        fi
+        if [ -n "${INPUT_SARIF_FILE}" ]; then
+          honestdiff check "${INPUT_PATH}" "${DIFF_ARGS[@]}" --format sarif --output "${INPUT_SARIF_FILE}" --fail-on none
+        fi
+        JSON_TMP="$(mktemp)"
+        honestdiff check "${INPUT_PATH}" "${DIFF_ARGS[@]}" --format json --output "${JSON_TMP}" --fail-on none
+        python - "${JSON_TMP}" >> "${GITHUB_OUTPUT}" <<'PY'
+        import json, sys
+        with open(sys.argv[1], encoding="utf-8") as fh:
+            data = json.load(fh)
+        print(f"score={data['scorecard']['score']}")
+        print(f"grade={data['scorecard']['grade']}")
+        print(f"findings_count={len(data['findings'])}")
+        print(f"blast_radius_count={len(data['blast_radius'])}")
+        PY
+        rm -f "${JSON_TMP}"
+        honestdiff check "${INPUT_PATH}" "${DIFF_ARGS[@]}" --fail-on "${INPUT_FAIL_ON}"

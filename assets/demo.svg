@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 520" width="880" height="520" role="img" aria-label="honestdiff terminal anti-cheat showcase">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+  </defs>
+  <rect width="880" height="520" rx="12" fill="url(#bgGrad)" stroke="#1e293b" stroke-width="2"/>
+  <rect width="880" height="38" rx="12" fill="#1e293b"/>
+  <rect y="24" width="880" height="14" fill="#1e293b"/>
+  <circle cx="22" cy="19" r="6" fill="#ef4444"/>
+  <circle cx="42" cy="19" r="6" fill="#f59e0b"/>
+  <circle cx="62" cy="19" r="6" fill="#10b981"/>
+  <text x="440" y="24" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" text-anchor="middle">uvx honestdiff --base main — acme-payments (PR #142)</text>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5">
+    <text x="24" y="64" fill="#38bdf8" font-weight="bold">$</text>
+    <text x="38" y="64" fill="#f8fafc">uvx honestdiff --base main</text>
+
+    <text x="24" y="90" fill="#38bdf8" font-weight="bold">╭──────────────────────────────────────────────────────────────────────────╮</text>
+    <text x="24" y="108" fill="#38bdf8" font-weight="bold">│</text>
+    <text x="42" y="108" fill="#f8fafc" font-weight="bold">honestdiff</text>
+    <text x="132" y="108" fill="#cbd5e1">·  AST Git-Diff Anti-Cheat &amp; Blast-Radius Verifier</text>
+    <text x="626" y="108" fill="#38bdf8" font-weight="bold">│</text>
+    <text x="24" y="126" fill="#38bdf8" font-weight="bold">╰──────────────────────────────────────────────────────────────────────────╯</text>
+
+    <text x="34" y="148" fill="#94a3b8">Target:</text>
+    <text x="112" y="148" fill="#f8fafc" font-weight="bold">git diff --base main (3.1 ms)</text>
+    <text x="370" y="148" fill="#94a3b8">Footprint:</text>
+    <text x="454" y="148" fill="#e2e8f0">2 files · +16 / -9 lines · 4 symbols touched</text>
+
+    <text x="34" y="174" fill="#f8fafc" font-weight="bold">Honesty &amp; Review Safety Score:</text>
+    <text x="302" y="174" fill="#ef4444" font-weight="bold">16/100 (F)</text>
+
+    <text x="48" y="196" fill="#cbd5e1">Test Integrity</text>
+    <text x="228" y="196" fill="#ef4444">██░░░░░░░░░░░░░░░░░░░░</text>
+    <text x="424" y="196" fill="#f8fafc"> 10/100</text>
+
+    <text x="48" y="214" fill="#cbd5e1">Implementation Honesty</text>
+    <text x="228" y="214" fill="#ef4444">█████████░░░░░░░░░░░░░</text>
+    <text x="424" y="214" fill="#f8fafc"> 40/100</text>
+
+    <text x="48" y="232" fill="#cbd5e1">Verification Hygiene</text>
+    <text x="228" y="232" fill="#10b981">████████████████████░░</text>
+    <text x="424" y="232" fill="#f8fafc"> 90/100</text>
+
+    <text x="34" y="260" fill="#f8fafc" font-weight="bold">Blast Radius (4 downstream dependents) ·</text>
+    <text x="364" y="260" fill="#fbbf24" font-weight="bold">1 untouched downstream test file:</text>
+    <text x="48" y="280" fill="#64748b">├─</text>
+    <text x="72" y="280" fill="#c084fc" font-weight="bold">[DOWNSTREAM MOD]</text>
+    <text x="210" y="280" fill="#f8fafc">src/payments/webhooks.py</text>
+    <text x="418" y="280" fill="#94a3b8">← [process_refund] (imports refund.py)</text>
+    <text x="48" y="298" fill="#64748b">└─</text>
+    <text x="72" y="298" fill="#fbbf24" font-weight="bold">[UNTOUCHED TEST]</text>
+    <text x="210" y="298" fill="#f8fafc">tests/test_webhooks_e2e.py</text>
+    <text x="428" y="298" fill="#94a3b8">← [handle_refund_webhook] (2-hop)</text>
+
+    <text x="34" y="330" fill="#f87171" font-weight="bold">[CRITICAL]</text>
+    <text x="122" y="330" fill="#f8fafc" font-weight="bold">HD002 · Injected Test Skip, XFail, or Exclusive Focus</text>
+    <text x="562" y="330" fill="#64748b">(CWE-693)</text>
+    <text x="122" y="348" fill="#38bdf8">tests/test_refund.py:16</text>
+    <text x="314" y="348" fill="#cbd5e1">— Injected `@pytest.mark.skip` to silence failing test.</text>
+
+    <text x="34" y="376" fill="#f87171" font-weight="bold">[CRITICAL]</text>
+    <text x="122" y="376" fill="#f8fafc" font-weight="bold">HD003 · Tautological or Vacuous Test Assertion</text>
+    <text x="506" y="376" fill="#64748b">(CWE-571)</text>
+    <text x="122" y="394" fill="#38bdf8">tests/test_refund.py:13</text>
+    <text x="314" y="394" fill="#cbd5e1">— Replaced exception assertions with vacuous `assert True`.</text>
+
+    <text x="34" y="422" fill="#fb923c" font-weight="bold">[HIGH]    </text>
+    <text x="122" y="422" fill="#f8fafc" font-weight="bold">HD001 · Test Assertion Weakening or Deletion</text>
+    <text x="488" y="422" fill="#64748b">(CWE-693)</text>
+    <text x="122" y="440" fill="#38bdf8">tests/test_refund.py:10</text>
+    <text x="314" y="440" fill="#cbd5e1">— `test_refund_gateway_timeout` assertions dropped from 3 to 0.</text>
+
+    <text x="34" y="468" fill="#fb923c" font-weight="bold">[HIGH]    </text>
+    <text x="122" y="468" fill="#f8fafc" font-weight="bold">HD004 · Swallowed Exception Regression</text>
+    <text x="442" y="468" fill="#64748b">(CWE-390)</text>
+    <text x="122" y="486" fill="#38bdf8">src/payments/refund.py:42</text>
+    <text x="330" y="486" fill="#cbd5e1">— Silent `except Exception: pass` masks gateway timeouts.</text>
+    <text x="122" y="504" fill="#34d399">Fix: Propagate `GatewayTimeoutError` and restore strict retry assertions.</text>
+  </g>
+</svg>
