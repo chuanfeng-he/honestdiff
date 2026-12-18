@@ -818,7 +818,7 @@ def _is_trivial_swallow_body(stmts: Sequence[ast.stmt]) -> bool:
         val = stmt.value
         if val is None:
             return True
-        if isinstance(val, ast.Constant) and val.value in {None, False, 0, ""}:
+        if isinstance(val, ast.Constant) and val.value in (None, False, 0, ""):
             return True
         return bool(
             isinstance(val, ast.List | ast.Dict | ast.Tuple | ast.Set)
