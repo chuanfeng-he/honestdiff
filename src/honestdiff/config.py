@@ -3,15 +3,11 @@
 from __future__ import annotations
 
 import fnmatch
+import importlib
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
-
-if sys.version_info >= (3, 11):
-    import tomllib
-else:
-    import tomli as tomllib  # type: ignore[import-not-found]
 
 
 @dataclass(frozen=True)
@@ -29,7 +25,9 @@ class HonestDiffConfig:
 
 
 def _loads_toml(raw: str) -> dict[str, Any]:
-    data = tomllib.loads(raw)
+    module_name = "tomllib" if sys.version_info >= (3, 11) else "tomli"
+    toml_mod = importlib.import_module(module_name)
+    data = toml_mod.loads(raw)
     return data if isinstance(data, dict) else {}
 
 
